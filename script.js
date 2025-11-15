@@ -1,5 +1,27 @@
 document.addEventListener('DOMContentLoaded', function() {
 
+            // --- NEW: Light/Dark Mode Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            // 1. Check for saved theme in localStorage
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'light') {
+                body.classList.add('light-mode');
+            }
+
+            // 2. Add click listener to the toggle button
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                
+                // 3. Save the new preference to localStorage
+                if (body.classList.contains('light-mode')) {
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    localStorage.removeItem('theme'); // 'dark' is the default
+                }
+            });
+
             // --- Cache elements ---
             const header = document.getElementById('main-header');
             const animatedElements = document.querySelectorAll('.animate-on-scroll');
